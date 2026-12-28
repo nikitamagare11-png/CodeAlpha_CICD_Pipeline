@@ -1,3 +1,4 @@
+
 trigger:
   - main
 
@@ -6,11 +7,10 @@ pool:
 
 steps:
   - task: Docker@2
-    displayName: 'Build and Push Docker Image'
+    displayName: 'Build Docker Image'
     inputs:
-      command: buildAndPush
-      containerRegistry: 'YOUR-ACR-SERVICE-CONNECTION'
-      repository: 'codealpha-app'
+      command: build
       Dockerfile: '**/Dockerfile'
+      repository: 'codealpha-app'
       tags: |
         latest
